@@ -14,7 +14,6 @@
             --text-dark: #0f172a;
             --text-light: #64748b;
         }
-
         body {
             margin: 0;
             padding: 0;
@@ -29,14 +28,12 @@
                         radial-gradient(at 100% 0%, hsla(225,39%,90%,1) 0, transparent 50%);
             background-color: #f8fafc;
         }
-
         .luxury-container {
             width: 100%;
             max-width: 1000px;
             padding: 20px;
             animation: fadeIn 1.2s ease-out;
         }
-
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(20px) saturate(180%);
@@ -46,7 +43,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
             overflow: hidden;
         }
-
         .panel-header {
             padding: 40px 50px;
             border-bottom: 1px solid rgba(0,0,0,0.05);
@@ -54,7 +50,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .brand h1 {
             font-family: 'Outfit', sans-serif;
             font-size: 28px;
@@ -64,12 +59,10 @@
             color: var(--text-dark);
             margin: 0;
         }
-
         .brand span {
             font-weight: 700;
             color: var(--accent);
         }
-
         .status-badge {
             display: flex;
             align-items: center;
@@ -80,7 +73,6 @@
             text-transform: uppercase;
             color: var(--text-light);
         }
-
         .pulse-dot {
             width: 8px;
             height: 8px;
@@ -89,24 +81,20 @@
             box-shadow: 0 0 0 rgba(99, 102, 241, 0.4);
             animation: pulse 2s infinite;
         }
-
         .content-body {
             padding: 50px;
         }
-
         .input-grid {
             display: grid;
             grid-template-columns: 1fr 1fr auto;
             gap: 30px;
             margin-bottom: 40px;
         }
-
         .input-group {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
-
         .input-group label {
             font-size: 12px;
             font-weight: 600;
@@ -114,7 +102,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         input[type="text"], input[type="file"] {
             background: rgba(255, 255, 255, 0.5);
             border: 1px solid rgba(0, 0, 0, 0.05);
@@ -124,7 +111,6 @@
             transition: all 0.3s ease;
             color: var(--text-dark);
         }
-
         input:focus {
             outline: none;
             background: #fff;
@@ -132,7 +118,6 @@
             box-shadow: 0 10px 20px -5px var(--accent-glow);
             transform: translateY(-2px);
         }
-
         .btn-luxury {
             background: var(--text-dark);
             color: white;
@@ -149,15 +134,12 @@
             position: relative;
             overflow: hidden;
         }
-
         .btn-luxury:hover {
             transform: translateY(-3px);
             box-shadow: 0 15px 30px rgba(0,0,0,0.2);
             background: var(--accent);
         }
-
         .btn-luxury:active { transform: translateY(0); }
-
         .terminal-container {
             background: #ffffff;
             border-radius: 16px;
@@ -167,7 +149,6 @@
             height: 250px;
             overflow-y: auto;
         }
-
         #output {
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
@@ -175,27 +156,22 @@
             color: var(--text-dark);
             margin: 0;
         }
-
         .log-meta { color: var(--accent); font-weight: 600; margin-right: 10px; }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
             70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
             100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
         }
-
         /* Custom Scrollbar */
         .terminal-container::-webkit-scrollbar { width: 4px; }
         .terminal-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
     </style>
 </head>
 <body>
-
     <div class="luxury-container">
         <div class="glass-panel">
             <header class="panel-header">
@@ -207,7 +183,6 @@
                     Your Fastest Data Parsing Tool
                 </div>
             </header>
-
             <div class="content-body">
                 <div class="input-grid">
                     <div class="input-group">
@@ -220,19 +195,15 @@
                     </div>
                     <button class="btn-luxury" id="runBtn" onclick="executeEngine()">Analyze</button>
                 </div>
-
                 <div class="terminal-container">
                     <pre id="output">System idling. Awaiting high-priority data stream...</pre>
                 </div>
             </div>
         </div>
     </div>
-
     <script src="/socket.io/socket.io.js"></script>
-
 <script>
     const socket = io(); // Initialize WebSocket connection
-
     // Real-time listener for C++ updates
     socket.on('terminal-stream', (data) => {
         const output = document.getElementById('output');
@@ -240,77 +211,57 @@
         output.innerHTML += cleanText;
         output.scrollTop = output.scrollHeight; // Auto-scroll to bottom
     });
-
     // Real-time listener for the AI Agent
     socket.on('ai-report', (data) => {
         const output = document.getElementById('output');
         const btn = document.getElementById('runBtn');
         output.innerHTML += `<span style="color: #6366f1; font-weight: bold;">${data}</span>`;
         output.scrollTop = output.scrollHeight;
-        
         btn.disabled = false;
         btn.innerText = "Analyze";
-    });
- 
-    // Real-time listener for the AI Agent
-    socket.on('ai-report', (data) => {
-        const output = document.getElementById('output');
-        const btn = document.getElementById('runBtn');
-        output.innerHTML += `<span style="color: #6366f1; font-weight: bold;">${data}</span>`;
-        output.scrollTop = output.scrollHeight;
-        
-        btn.disabled = false;
-        btn.innerText = "Analyze";
-
         // NEW: Wire up the download button dynamically
         const downloadBtn = document.querySelector('.download-btn');
-        downloadBtn.onclick = () => {
-            // This tells the browser to navigate to the download API, triggering the save prompt
-            window.location.href = '/api/download'; 
-        };
+        if (downloadBtn) {
+            downloadBtn.onclick = () => {
+                // This tells the browser to navigate to the download API, triggering the save prompt
+                window.location.href = '/api/download';
+            };
+        }
     });
-    
     async function executeEngine() {
         const fileInput = document.getElementById('fileInput');
         const targetWord = document.getElementById('targetWord').value;
         const btn = document.getElementById('runBtn');
         const output = document.getElementById('output');
-
         if (fileInput.files.length === 0 || !targetWord) {
             alert("Please initialize configuration.");
             return;
         }
-
         btn.disabled = true;
         btn.innerText = "Uploading Data...";
         output.innerHTML = `<span class="log-meta">[01]</span> Establishing secure WebSocket...\n` +
                            `<span class="log-meta">[02]</span> Transferring dataset to server cache...\n`;
-
         // Step 1: Upload the file via standard HTTP
         const formData = new FormData();
         formData.append('dataFile', fileInput.files[0]);
-
         try {
             const response = await fetch('/api/upload', {
                 method: 'POST',
                 body: formData
             });
             const result = await response.json();
-            
             output.innerHTML += `<span class="log-meta">[03]</span> Upload complete. Triggering C++ Engine via WebSockets...\n\n`;
-            
             // Step 2: Trigger the live execution pipeline via WebSocket
-            socket.emit('start-engine', { 
-                filePath: result.filePath, 
-                targetWord: targetWord 
+            socket.emit('start-engine', {
+                filePath: result.filePath,
+                targetWord: targetWord
             });
-
         } catch (error) {
             output.innerHTML += `<span style="color: #ef4444" class="log-meta">[ERROR]</span> Pipeline Failure: ${error}`;
             btn.disabled = false;
             btn.innerText = "Analyze";
         } finally {
-            fileInput.value = ""; 
+            fileInput.value = "";
         }
     }
 </script>
